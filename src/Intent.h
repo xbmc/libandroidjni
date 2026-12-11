@@ -39,6 +39,7 @@ public:
   std::string getPackage() const;
   std::string getType() const ;
 
+  bool getBooleanExtra(const std::string &name, bool defaultValue) const;
   int getIntExtra(const std::string &name, int defaultValue) const;
   std::string getStringExtra(const std::string &name) const;
   // Deprecated in API level 33

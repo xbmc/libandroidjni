@@ -127,6 +127,13 @@ std::string CJNIIntent::getType() const
     "getType", "()Ljava/lang/String;"));
 }
 
+bool CJNIIntent::getBooleanExtra(const std::string &name, bool defaultValue) const
+{
+  return call_method<jboolean>(m_object,
+    "getBooleanExtra", "(Ljava/lang/String;Z)Z",
+    jcast<jhstring>(name), defaultValue);
+}
+
 int CJNIIntent::getIntExtra(const std::string &name, int defaultValue) const
 {
   return call_method<jint>(m_object,
