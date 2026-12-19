@@ -41,6 +41,7 @@ public:
 
   bool getBooleanExtra(const std::string &name, bool defaultValue) const;
   int getIntExtra(const std::string &name, int defaultValue) const;
+  std::vector<int> getIntArrayExtra(const std::string &name) const;
   std::string getStringExtra(const std::string &name) const;
   // Deprecated in API level 33
   jni::jhobject getParcelableExtra(const std::string &name) const;
