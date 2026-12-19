@@ -59,6 +59,8 @@ CJNIBitmap CJNIBitmap::createBitmap(int width, int height, CJNIBitmap::Config co
       env->GetStaticFieldID(enum_clazz, enumName.c_str(), "Landroid/graphics/Bitmap$Config;");
   jobject configValue = env->GetStaticObjectField(enum_clazz, value_fid);
 
+  env->DeleteLocalRef(enum_clazz);
+
   return static_cast<CJNIBitmap>(call_static_method<jhobject>(
       "android/graphics/Bitmap", "createBitmap",
       "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;", width, height, configValue));
