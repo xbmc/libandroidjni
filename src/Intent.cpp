@@ -144,7 +144,7 @@ int CJNIIntent::getIntExtra(const std::string &name, int defaultValue) const
 std::string CJNIIntent::getStringExtra(const std::string &name) const
 {
   return jcast<std::string>(call_method<jhstring>(m_object,
-    "getStringExtra", "(Ljava/lang/String;I)Ljava/lang/String;",
+    "getStringExtra", "(Ljava/lang/String;)Ljava/lang/String;",
     jcast<jhstring>(name)));
 }
 
