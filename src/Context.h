@@ -49,6 +49,7 @@ public:
   static std::string JOB_SCHEDULER_SERVICE;
   static std::string NOTIFICATION_SERVICE;
   static std::string NSD_SERVICE;
+  static std::string POWER_SERVICE;
   static std::string STORAGE_SERVICE;
 
   static CJNIPackageManager GetPackageManager();

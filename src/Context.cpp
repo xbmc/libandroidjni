@@ -79,6 +79,7 @@ std::string CJNIContext::INPUT_SERVICE;
 std::string CJNIContext::JOB_SCHEDULER_SERVICE;
 std::string CJNIContext::NOTIFICATION_SERVICE;
 std::string CJNIContext::NSD_SERVICE;
+std::string CJNIContext::POWER_SERVICE;
 std::string CJNIContext::STORAGE_SERVICE;
 
 CJNIContext::CJNIContext(const ANativeActivity *nativeActivity)
@@ -106,6 +107,7 @@ void CJNIContext::PopulateStaticFields()
   JOB_SCHEDULER_SERVICE = jcast<std::string>(get_static_field<jhstring>(clazz,"JOB_SCHEDULER_SERVICE"));
   NOTIFICATION_SERVICE = jcast<std::string>(get_static_field<jhstring>(clazz,"NOTIFICATION_SERVICE"));
   NSD_SERVICE = jcast<std::string>(get_static_field<jhstring>(clazz,"NSD_SERVICE"));
+  POWER_SERVICE = jcast<std::string>(get_static_field<jhstring>(clazz, "POWER_SERVICE"));
   STORAGE_SERVICE = jcast<std::string>(get_static_field<jhstring>(clazz,"STORAGE_SERVICE"));
 
   CJNIBaseColumns::PopulateStaticFields();
