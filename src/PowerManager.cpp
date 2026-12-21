@@ -36,6 +36,11 @@ void CJNIPowerManager::PopulateStaticFields()
   ON_AFTER_RELEASE = (get_static_field<int>(clazz, "ON_AFTER_RELEASE"));
 }
 
+bool CJNIPowerManager::isInteractive()
+{
+  return call_method<jboolean>(m_object, "isInteractive", "()Z");
+}
+
 CJNIWakeLock CJNIPowerManager::newWakeLock(int levelAndFlags, const std::string &tag)
 {
   return call_method<jhobject>(m_object,

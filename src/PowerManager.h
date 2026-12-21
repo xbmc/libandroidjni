@@ -29,6 +29,7 @@ public:
   CJNIPowerManager(const jni::jhobject &object) : CJNIBase(object) {};
   ~CJNIPowerManager() {};
 
+  bool isInteractive();
   CJNIWakeLock  newWakeLock(int levelAndFlags, const std::string &name);
   void          reboot(const std::string &reason);
   void          goToSleep(int64_t timestamp);
