@@ -141,6 +141,13 @@ int CJNIIntent::getIntExtra(const std::string &name, int defaultValue) const
     jcast<jhstring>(name), defaultValue);
 }
 
+std::vector<int> CJNIIntent::getIntArrayExtra(const std::string &name) const
+{
+  return jcast<std::vector<int>>(call_method<jhintArray>(m_object,
+    "getIntArrayExtra", "(Ljava/lang/String;)[I",
+    jcast<jhstring>(name)));
+}
+
 std::string CJNIIntent::getStringExtra(const std::string &name) const
 {
   return jcast<std::string>(call_method<jhstring>(m_object,
