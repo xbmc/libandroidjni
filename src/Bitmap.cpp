@@ -20,6 +20,7 @@
 
 #include "Bitmap.h"
 
+#include "Matrix.h"
 #include "jutils-details.hpp"
 
 using namespace jni;
@@ -64,4 +65,38 @@ CJNIBitmap CJNIBitmap::createBitmap(int width, int height, CJNIBitmap::Config co
   return static_cast<CJNIBitmap>(call_static_method<jhobject>(
       "android/graphics/Bitmap", "createBitmap",
       "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;", width, height, configValue));
+}
+CJNIBitmap CJNIBitmap::createBitmap(const CJNIBitmap& source,
+                                    int x,
+                                    int y,
+                                    int width,
+                                    int height,
+                                    const CJNIMatrix& matrix,
+                                    bool filter)
+{
+  return static_cast<CJNIBitmap>(call_static_method<jhobject>(
+      "android/graphics/Bitmap", "createBitmap",
+      "(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;",
+      source.get_raw(), x, y, width, height, matrix.get_raw(), static_cast<jboolean>(filter)));
+}
+
+std::vector<int> CJNIBitmap::getPixels(int width, int height) const
+{
+  if (width <= 0 || height <= 0)
+    return {};
+
+  JNIEnv* env = xbmc_jnienv();
+  jhintArray pixels(env->NewIntArray(width * height));
+  if (!pixels)
+    return {};
+
+  call_method<void>(m_object, "getPixels", "([IIIIIII)V", pixels, 0, width, 0, 0, width, height);
+  std::vector<int> result = jcast<std::vector<int>>(pixels);
+  pixels.reset();
+  return result;
+}
+
+void CJNIBitmap::recycle()
+{
+  call_method<void>(m_object, "recycle", "()V");
 }

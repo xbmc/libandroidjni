@@ -21,11 +21,15 @@
 
 #include "JNIBase.h"
 
+#include <vector>
+
+class CJNIMatrix;
+
 class CJNIBitmap : public CJNIBase
 {
 public:
   CJNIBitmap() : CJNIBase() {}
-  CJNIBitmap(const jni::jhobject &object) : CJNIBase(object) {}
+  CJNIBitmap(const jni::jhobject& object) : CJNIBase(object) {}
   ~CJNIBitmap() {}
 
   enum Config
@@ -40,4 +44,13 @@ public:
   };
 
   static CJNIBitmap createBitmap(int width, int height, CJNIBitmap::Config config);
+  static CJNIBitmap createBitmap(const CJNIBitmap& source,
+                                 int x,
+                                 int y,
+                                 int width,
+                                 int height,
+                                 const CJNIMatrix& matrix,
+                                 bool filter);
+  std::vector<int> getPixels(int width, int height) const;
+  void recycle();
 };
